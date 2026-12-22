@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/src/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111318">
+    <title>Suntracker | Planner</title>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Suntracker</h1>
+            <p>Solar Planner</p>
+        </header>
+        <nav class="main-nav">
+            <a href="/" class="nav-link">Live</a>
+            <a href="/planner.html" class="nav-link active">Planner</a>
+            <a href="/map.html" class="nav-link">Map</a>
+        </nav>
+
+        <main>
+            <section id="planner-controls">
+                <h2>Plan a Photography Session</h2>
+                <p>Choose when you want to photograph.</p>
+
+                <div class="planner-location">
+                    <p>Planning location</p>
+                    <span id="planner-location-name">22.5726°, 88.3639°</span>
+                    <button id="planner-locate-button">Use my location</button>
+                    <div class="coordinate-inputs">
+                        <div>
+                            <label for="manual-latitude">Latitude</label>
+                            <input type="number" id="manual-latitude"
+                                step="any" min="-90" max="90"
+                                placeholder="e.g. 22.5726">
+                        </div>
+
+                        <div>
+                            <label for="manual-longitude">Longitude</label>
+                            <input type="number" id="manual-longitude"
+                                step="any" min="-180" max="180"
+                                placeholder="e.g. 88.3639">
+                        </div>
+                    </div>
+
+                    <button id="apply-coordinates">Apply coordinates</button>
+                </div>
+
+                <div class="planner-input">
+                    <label for="planner-date">Select date</label>
+                    <input type="date" id="planner-date">
+                </div>
+            </section>
+
+            <section id="planner-results">
+                <h2>Solar Events</h2>
+
+                <div class="time-card">
+                    <p>Sunrise</p>
+                    <span id="planner-sunrise">--:--</span>
+                </div>
+
+                <div class="time-card">
+                    <p>Solar Noon</p>
+                    <span id="planner-noon">--:--</span>
+                </div>
+
+                <div class="time-card">
+                    <p>Sunset</p>
+                    <span id="planner-sunset">--:--</span>
+                </div>
+
+                <div class="time-card golden-card">
+                    <p>Morning Golden Hour</p>
+                    <span id="planner-golden-morning">--:--</span>
+                </div>
+
+                <div class="time-card golden-card">
+                    <p>Evening Golden Hour</p>
+                    <span id="planner-golden-evening">--:--</span>
+                </div>
+
+                <div class="time-card blue-card">
+                    <p>Morning Blue Hour</p>
+                    <span id="planner-blue-morning">--:--</span>
+                </div>
+
+                <div class="time-card blue-card">
+                    <p>Evening Blue Hour</p>
+                    <span id="planner-blue-evening">--:--</span>
+                </div>
+
+                <div class="planner-timeline">
+                    <h3>Daylight Timeline</h3>
+                    <div id="timeline-track"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/src/planner.js"></script>
+</body>
+</html>

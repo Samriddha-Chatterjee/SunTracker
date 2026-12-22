@@ -1,0 +1,651 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    font-family: 'Inter', sans-serif;
+    color: #eeeeee;
+    background: #111318;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+}
+
+#app {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+header {
+    margin-bottom: 36px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #9298a5;
+    margin-top: 8px;
+}
+
+section {
+    background: #1a1d24;
+    border: 1px solid #292d36;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+section p {
+    color: #9298a5;
+    font-size: 0.85rem;
+}
+
+section span {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.compass {
+    width: 220px;
+    height: 220px;
+    border: 1px solid #3a3f49;
+    border-radius: 50%;
+    margin: 20px auto;
+    position: relative;
+    background: #15181e;
+}
+
+.compass span {
+    position: absolute;
+    font-size: 0.85rem;
+    color: #9298a5;
+}
+
+.north {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.south {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.east {
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.west {
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#sun-indicator {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #f4b860;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px rgba(244, 184, 96, 0.35);
+}
+
+.sky-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.zenith-label,
+.horizon-label {
+    font-size: 0.75rem;
+    color: #9298a5;
+    letter-spacing: 1px;
+}
+
+.elevation-axis {
+    position: relative;
+    height: 220px;
+    width: 100px;
+    margin: 12px 0;
+}
+
+.axis-line {
+    position: absolute;
+    height: 100%;
+    width: 2px;
+    background: #3a3f49;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#elevation-marker {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f4b860;
+    border: 2px solid #ffffff;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    box-shadow: 0 0 12px rgba(244, 184, 96, 0.35);
+}
+
+#photography-hours {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#photography-hours h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+}
+
+.time-card {
+    background: #15181e;
+    border: 1px solid #292d36;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.time-card p {
+    margin-top: 0;
+    font-size: 0.85rem;
+}
+
+.time-card span {
+    font-size: 1.4rem;
+}
+
+/* Stack the cards on narrow screens */
+@media (max-width: 400px) {
+    #photography-hours {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Golden hour cards */
+.time-card:has(#golden-morning),
+.time-card:has(#golden-evening) {
+    background: #211e18;
+    border-color: #51412b;
+}
+
+.time-card:has(#golden-morning) span,
+.time-card:has(#golden-evening) span {
+    color: #e9bd79;
+}
+
+/* Blue hour cards */
+.time-card:has(#blue-morning),
+.time-card:has(#blue-evening) {
+    background: #1c212e;
+    border-color: #303f55;
+}
+
+.time-card:has(#blue-morning) span,
+.time-card:has(#blue-evening) span {
+    color: #91b5dc;
+}
+
+.lighting-status {
+    margin-top: 20px;
+    padding: 14px;
+    background: #15181e;
+    border-radius: 10px;
+    border: 1px solid #292d36;
+}
+
+.lighting-status p {
+    margin-top: 0;
+    font-size: 0.8rem;
+}
+
+.lighting-status span {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Golden Hour */
+#lighting-status.golden-hour {
+    color: #e9bd79;
+}
+
+/* Daylight */
+#lighting-status.daylight {
+    color: #f0e5c8;
+}
+
+/* Civil Twilight */
+#lighting-status.civil-twilight {
+    color: #e5a77b;
+}
+
+/* Nautical Twilight */
+#lighting-status.nautical-twilight {
+    color: #91b5dc;
+}
+
+/* Astronomical Twilight */
+#lighting-status.astronomical-twilight {
+    color: #8994c5;
+}
+
+/* Night */
+#lighting-status.night {
+    color: #7e8188;
+}
+
+#locate-button {
+    margin-top: 10px;
+    padding: 10px 16px;
+    border: 1px solid #454b57;
+    border-radius: 8px;
+    background: #252a33;
+    color: #eeeeee;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#locate-button:hover {
+    background: #343b47;
+}
+
+#locate-button:active {
+    background: #414957;
+}
+
+.main-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #292d36;
+    padding-bottom: 12px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #9298a5;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+}
+
+.nav-link:hover {
+    background: #252a33;
+    color: #eeeeee;
+}
+
+.nav-link.active {
+    background: #252a33;
+    color: #f4b860;
+    border: 1px solid #454b57;
+}
+
+.planner-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.planner-input label {
+    color: #9298a5;
+    font-size: 0.85rem;
+}
+
+.planner-input input {
+    padding: 12px;
+    background: #15181e;
+    color: #eeeeee;
+    border: 1px solid #3a3f49;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    max-width: 250px;
+}
+
+.planner-input input:focus {
+    outline: 1px solid #f4b860;
+    border-color: #f4b860;
+}
+
+/* Golden hour */
+.golden-card {
+    background: #211e18;
+    border-color: #51412b;
+}
+
+.golden-card span {
+    color: #e9bd79;
+}
+
+/* Blue hour */
+.blue-card {
+    background: #191e27;
+    border-color: #303f55;
+}
+
+.blue-card span {
+    color: #91b5dc;
+}
+
+.planner-location {
+    margin-top: 20px;
+    padding: 14px;
+    background: #15181e;
+    border: 1px solid #292d36;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.planner-location p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #9298a5;
+}
+
+.planner-location span {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.planner-location button {
+    padding: 10px 14px;
+    background: #292d36;
+    color: #eeeeee;
+    border: 1px solid #3a3f49;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    align-self: flex-start;
+}
+
+.planner-location button:hover {
+    background: #343a45;
+}
+
+.planner-timeline {
+    margin-top: 28px;
+}
+
+.planner-timeline h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+#timeline-track {
+    position: relative;
+    height: 50px;
+    margin: 0 10px;
+    background: #292d36;
+    border-radius: 6px;
+}
+
+.timeline-marker {
+    position: absolute;
+    top: -6px;
+    width: 2px;
+    height: 62px;
+    background: #eeeeee;
+}
+
+.timeline-marker span {
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #9298a5;
+}
+
+.timeline-interval {
+    position: absolute;
+    top: 0;
+    height: 50px;
+    border-radius: 6px;
+    opacity: 0.85;
+}
+
+.timeline-interval.golden {
+    background: #a77b3e;
+}
+
+.timeline-interval.blue {
+    background: #526f98;
+}
+
+.timeline-interval {
+    z-index: 1;
+}
+
+.timeline-marker {
+    z-index: 2;
+}
+
+.coordinate-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.coordinate-inputs > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.coordinate-inputs label {
+    font-size: 0.8rem;
+    color: #9298a5;
+}
+
+.coordinate-inputs input {
+    width: 100%;
+    padding: 10px;
+    background: #111318;
+    color: #eeeeee;
+    border: 1px solid #3a3f49;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.coordinate-inputs input:focus {
+    outline: 1px solid #f4b860;
+    border-color: #f4b860;
+}
+
+#apply-coordinates {
+    padding: 10px 14px;
+    background: #343a45;
+    color: #eeeeee;
+    border: 1px solid #454c59;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    align-self: flex-start;
+}
+
+#map {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.coordinate-readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.coordinate-readout > div {
+    background: #15181e;
+    border: 1px solid #292d36;
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.coordinate-readout p {
+    margin: 0 0 8px;
+    color: #9298a5;
+    font-size: 0.8rem;
+}
+
+.coordinate-readout span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+#use-selected-location {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #f4b860;
+    color: #111318;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#use-selected-location:hover {
+    background: #e5a64c;
+}
+
+#locate-me-button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #1a1d24;
+    color: #91b5dc;
+    border: 1px solid #343b48;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#locate-me-button:hover {
+    background: #242a34;
+    border-color: #91b5dc;
+}
+
+.sun-map-icon {
+    color: #f4b860;
+    font-size: 25px;
+    text-align: center;
+    line-height: 30px;
+    text-shadow: 0 1px 5px #000;
+    background: transparent;
+    border: none;
+}
+
+#sun-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #1a1d24;
+    border: 1px solid #292d36;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+#sun-info span {
+    color: #f4b860;
+}
+
+#sun-info strong {
+    color: #f0f0f0;
+    font-variant-numeric: tabular-nums;
+}
+
+#sun-time-control {
+    margin-top: 12px;
+    padding: 16px;
+    background: #1a1d24;
+    border: 1px solid #292d36;
+    border-radius: 8px;
+}
+
+.sun-time-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.sun-time-header label {
+    color: #9298a5;
+    font-size: 0.9rem;
+}
+
+#sun-time-label {
+    color: #f4b860;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+#sun-time-slider {
+    width: 100%;
+    accent-color: #f4b860;
+    cursor: pointer;
+}
+
+#sun-live-button {
+    margin-top: 12px;
+    padding: 9px 13px;
+    background: #242a34;
+    color: #91b5dc;
+    border: 1px solid #343b48;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+#sun-live-button:hover {
+    border-color: #91b5dc;
+}

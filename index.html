@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111318" />
+    <title>Suntracker</title>
+  </head>
+
+  <body>
+    <div id="app">
+      <header>
+        <h1>Suntracker</h1>
+        <p>Photographic solar planner</p>
+      </header>
+      <nav class="main-nav">
+        <a href="/" class="nav-link active">Live</a>
+        <a href="/planner.html" class="nav-link">Planner</a>
+        <a href="/map.html" class="nav-link">Map</a>
+      </nav>
+      <main>
+        <section id="location">
+          <h2>Location</h2>
+          <p id="location-name">Kolkata, India</p>
+          <button id="locate-button">Use my location</button>
+          <p>Current time: <span id="current-time">--:--</span></p>
+        </section>
+
+        <section id="solar-times">
+          <h2>Today's Sun</h2>
+
+          
+
+          <div>
+            <p>Sunrise</p>
+            <span id="sunrise">--:--</span>
+          </div>
+
+          <div>
+            <p>Sunset</p>
+            <span id="sunset">--:--</span>
+          </div>
+
+                    <div class="lighting-status">
+    <p>Current Lighting</p>
+    <span id="lighting-status">Calculating...</span>
+</div>
+        </section>
+
+        <section id="solar-position">
+          <h2>Solar Position</h2>
+
+          <div>
+            <p>Azimuth</p>
+            <span id="azimuth">--°</span>
+          </div>
+
+          <div>
+            <p>Elevation</p>
+            <span id="elevation">--°</span>
+          </div>
+
+
+        </section>
+
+        <section id="solar-compass">
+    <h2>Sun Direction</h2>
+
+    <div class="compass">
+        <span class="north">N</span>
+        <span class="east">E</span>
+        <span class="south">S</span>
+        <span class="west">W</span>
+
+        <div id="sun-indicator"></div>
+    </div>
+</section>
+
+<section id="elevation-gauge">
+    <h2>Solar Elevation</h2>
+
+    <div class="sky-diagram">
+        <span class="zenith-label">ZENITH · 90°</span>
+
+        <div class="elevation-axis">
+            <div class="axis-line"></div>
+            <div id="elevation-marker"></div>
+        </div>
+
+        <span class="horizon-label">HORIZON · 0°</span>
+    </div>
+</section>
+
+<section id="photography-hours">
+    <h2>Photography Hours</h2>
+
+    <div class="time-card">
+        <p>Morning Golden Hour</p>
+        <span id="golden-morning">--:--</span>
+    </div>
+
+    <div class="time-card">
+        <p>Evening Golden Hour</p>
+        <span id="golden-evening">--:--</span>
+    </div>
+
+    <div class="time-card">
+    <p>Morning Blue Hour</p>
+    <span id="blue-morning">--:--</span>
+</div>
+
+<div class="time-card">
+    <p>Evening Blue Hour</p>
+    <span id="blue-evening">--:--</span>
+</div>
+</section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

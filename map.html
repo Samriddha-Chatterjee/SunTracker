@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111318">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Suntracker | Map</title>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Suntracker</h1>
+            <p>Explore photography locations</p>
+        </header>
+
+        <nav class="main-nav">
+            <a href="/" class="nav-link">Live</a>
+            <a href="/planner.html" class="nav-link">Planner</a>
+            <a href="/map.html" class="nav-link active">Map</a>
+        </nav>
+
+        <main>
+            <section id="map-section">
+                <h2>Location Explorer</h2>
+                <div id="map"></div>
+                <div id="sun-info">
+                    <span>☀ Sun direction</span>
+                    <strong id="sun-azimuth">---°</strong>
+                </div>
+                <div id="sun-time-control">
+                    <div class="sun-time-header">
+                        <label for="sun-time-slider">Planning time</label>
+                        <span id="sun-time-label">--:--</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="sun-time-slider"
+                        min="0"
+                        max="1439"
+                        value="720"
+                    >
+
+                    <button id="sun-live-button">Return to live time</button>
+                </div>
+                <button id="locate-me-button">
+                    <span>◎</span> Locate me
+                </button>
+            </section>
+            <section id="selected-location">
+                <h2>Selected Coordinates</h2>
+
+                <div class="coordinate-readout">
+                    <div>
+                        <p>Latitude</p>
+                        <span id="selected-latitude">22.57260°</span>
+                    </div>
+
+                    <div>
+                        <p>Longitude</p>
+                        <span id="selected-longitude">88.36390°</span>
+                    </div>
+                </div>
+                <button id="use-selected-location">
+                    Use planner location
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/src/map.js"></script>
+</body>
+</html>
